@@ -65,51 +65,90 @@ Searched for any indication the TOR browser was used to establish a connection u
 
 ## Chronological Event Timeline 
 
-### 1. File Download - TOR Installer
+1. File Download - Tor Browser Installer  
+   * Timestamp: 20 Nov 2025 10:36:33 AM  
+   * Event: User "sperchar" downloaded the official Tor Browser portable package from the Tor Project distribution server.  
+   * Action: File download detected.  
+   * File Name: tor-browser-windows-x86_64-portable-15.0.2.exe  
+   * File Path: C:\Users\sperchar\Downloads\tor-browser-windows-x86_64-portable-15.0.2.exe  
+   * Origin URL: https://dist.torproject.org/torbrowser/15.0.2/tor-browser-windows-x86_64-portable-15.0.2.exe  
 
-- **Timestamp:** `2024-11-08T22:14:48.6065231Z`
-- **Event:** The user "employee" downloaded a file named `tor-browser-windows-x86_64-portable-14.0.1.exe` to the Downloads folder.
-- **Action:** File download detected.
-- **File Path:** `C:\Users\employee\Downloads\tor-browser-windows-x86_64-portable-14.0.1.exe`
+2. File Move - Tor Browser Installer to Desktop  
+   * Timestamp: 20 Nov 2025 10:37:38 AM  
+   * Event: User "sperchar" moved or copied the Tor Browser installer to the Desktop.  
+   * Action: File relocation detected.  
+   * File Name: tor-browser-windows-x86_64-portable-15.0.2.exe  
+   * File Path: C:\Users\sperchar\Desktop\tor-browser-windows-x86_64-portable-15.0.2.exe  
 
-### 2. Process Execution - TOR Browser Installation
+3. Process Execution - Tor Browser Silent Extraction/Installation  
+   * Timestamp: 20 Nov 2025 10:41:51 AM  
+   * Event: User "sperchar" executed the Tor Browser portable installer in silent mode, extracting the full Tor Browser bundle to the Desktop.  
+   * Action: Process creation detected.  
+   * Command Line: "tor-browser-windows-x86_64-portable-15.0.2.exe" /S  
+   * File Path: C:\Users\sperchar\Desktop\tor-browser-windows-x86_64-portable-15.0.2.exe  
 
-- **Timestamp:** `2024-11-08T22:16:47.4484567Z`
-- **Event:** The user "employee" executed the file `tor-browser-windows-x86_64-portable-14.0.1.exe` in silent mode, initiating a background installation of the TOR Browser.
-- **Action:** Process creation detected.
-- **Command:** `tor-browser-windows-x86_64-portable-14.0.1.exe /S`
-- **File Path:** `C:\Users\employee\Downloads\tor-browser-windows-x86_64-portable-14.0.1.exe`
+4. Network Connection - Tor Entry Node (First Circuit)  
+   * Timestamp: 20 Nov 2025 10:49:26 AM  
+   * Event: tor.exe established a connection to a Tor entry/guard node.  
+   * Action: Outbound connection success via tor.exe.  
+   * Remote IP: 84.19.176.161  
+   * Remote Port: 9001  
 
-### 3. Process Execution - TOR Browser Launch
+5. Network Activity - Access to Suspicious Domain via Tor  
+   * Timestamp: 20 Nov 2025 10:49:28 AM  
+   * Event: tor.exe accessed a highly randomized domain typical of hidden services or dark-web markets.  
+   * Action: Outbound HTTPS connection via Tor network.  
+   * Remote URL: https://www.nzfkys4ip43n3h7uc.com  
 
-- **Timestamp:** `2024-11-08T22:17:21.6357935Z`
-- **Event:** User "employee" opened the TOR browser. Subsequent processes associated with TOR browser, such as `firefox.exe` and `tor.exe`, were also created, indicating that the browser launched successfully.
-- **Action:** Process creation of TOR browser-related executables detected.
-- **File Path:** `C:\Users\employee\Desktop\Tor Browser\Browser\TorBrowser\Tor\tor.exe`
+6. Process Activity - Tor Browser Launch and Intensive Use  
+   * Timestamp: 20 Nov 2025 10:49:28 AM – 11:59:17 AM  
+   * Event: Tor Browser launched; dozens of firefox.exe content processes spawned over ~70 minutes, indicating prolonged browsing with many tabs open and full process-per-tab isolation.  
+   * Action: Multiple process creations detected (normal Tor Browser behavior during heavy use).  
+   * File Path: C:\Users\sperchar\Desktop\Tor Browser\Browser\firefox.exe  
 
-### 4. Network Connection - TOR Network
+7. Network Connection - Local SOCKS Proxy Usage  
+   * Timestamp: 20 Nov 2025 10:50:15 AM & 11:07:07 AM (multiple additional occurrences)  
+   * Event: Tor Browser (firefox.exe) repeatedly connected to the local Tor SOCKS proxy.  
+   * Action: Localhost connection success.  
+   * Destination: 127.0.0.1:9150  
 
-- **Timestamp:** `2024-11-08T22:18:01.1246358Z`
-- **Event:** A network connection to IP `176.198.159.33` on port `9001` by user "employee" was established using `tor.exe`, confirming TOR browser network activity.
-- **Action:** Connection success.
-- **Process:** `tor.exe`
-- **File Path:** `c:\users\employee\desktop\tor browser\browser\torbrowser\tor\tor.exe`
+8. Network Connection - Tor Node (Second Circuit)  
+   * Timestamp: 20 Nov 2025 10:51:20 AM  
+   * Event: tor.exe established connection to another Tor node.  
+   * Action: Outbound connection success via tor.exe.  
+   * Remote IP: 213.165.81.97  
+   * Remote Port: 443  
 
-### 5. Additional Network Connections - TOR Browser Activity
+9. Network Activity - Access to Second Suspicious Domain via Tor  
+   * Timestamp: 20 Nov 2025 10:51:41 AM  
+   * Event: tor.exe accessed a second highly randomized domain via the Tor network.  
+   * Action: Outbound HTTPS connection via Tor network.  
+   * Remote URL: https://www.pbgslbnml.com  
 
-- **Timestamps:**
-  - `2024-11-08T22:18:08Z` - Connected to `194.164.169.85` on port `443`.
-  - `2024-11-08T22:18:16Z` - Local connection to `127.0.0.1` on port `9150`.
-- **Event:** Additional TOR network connections were established, indicating ongoing activity by user "employee" through the TOR browser.
-- **Action:** Multiple successful connections detected.
+10. File Activity - Tor-Related Folder Access  
+    * Timestamp: 20 Nov 2025 11:13:05 AM  
+    * Event: User "sperchar" accessed a folder or item named "Tor Stuff".  
+    * Action: Recent item access detected.  
+    * Recent Item: Tor Stuff.lnk  
 
-### 6. File Creation - TOR Shopping List
+11. File Creation - Tor Shopping List  
+    * Timestamp: 20 Nov 2025 11:13:53 AM – 11:14:40 AM  
+    * Event: User "sperchar" created and subsequently edited a text file explicitly named "tor shopping list.txt" on the Desktop.  
+    * Action: File creation and modification detected.  
+    * File Name: tor shopping list.txt  
+    * File Path: C:\Users\sperchar\Desktop\tor shopping list.txt  
 
-- **Timestamp:** `2024-11-08T22:27:19.7259964Z`
-- **Event:** The user "employee" created a file named `tor-shopping-list.txt` on the desktop, potentially indicating a list or notes related to their TOR browser activities.
-- **Action:** File creation detected.
-- **File Path:** `C:\Users\employee\Desktop\tor-shopping-list.txt`
+### Summary of Activities
+- User deliberately downloaded the official Tor Browser from torproject.org
+- Installed/extracted it silently to the Desktop
+- Successfully built multiple Tor circuits and used Tor Browser extensively for over an hour
+- Accessed at least two highly suspicious, randomly-named domains over Tor (strong indicators of dark-web marketplace or hidden-service activity)
+- Created and edited a file literally called “tor shopping list.txt”
 
+### Key Takeaways
+- The activity pattern is classic for intentional access to dark-web hidden services, most commonly associated with illicit marketplaces.
+- The creation of a “tor shopping list.txt” file strongly suggests the user was researching or compiling items/services for purchase on dark-web markets (drugs, counterfeit documents, hacking tools, etc.).
+- All observed behavior is consistent with a user who is comfortable with operational security and actively attempting to anonymize their browsing for potentially illegal purposes.
 ---
 
 ## Summary
